@@ -10,18 +10,39 @@ exports.getAllProducts = (req, res) => {
   });
 };
 
-// ២. បង្កើតផលិតផលថ្មី
+// ១.១ (បន្ថែមថ្មី) ទាញយកផលិតផល១ និងព័ត៌មានលម្អិតតាម ID (Product Detail Page)
+exports.getProductById = (req, res) => {
+  const productId = req.params.id;
+  Product.getById(productId, (err, product) => {
+    if (err) return res.status(500).send({ message: "Error retrieving product detail." });
+    if (!product) return res.status(404).send({ message: "Product not found." });
+
+    // Parse specifications ត្រឡប់ទៅជា JSON object វិញបើវាជា string
+    if (product.specifications && typeof product.specifications === 'string') {
+      try {
+        product.specifications = JSON.parse(product.specifications);
+      } catch (e) {
+        // រក្សាទុកដដែលបើ parse មិនចេញ
+      }
+    }
+
+    res.json(product);
+  });
+};
+
+// ២. បង្កើតផលិតផលថ្មី (រួមទាំង Detail)
 exports.createProduct = (req, res) => {
-  // ពិនិត្យឈ្មោះផលិតផលចាំបាច់ (Price ត្រូវបានដកចេញ ឬកំណត់តម្លៃដើម ទុកការពារកុំឱ្យទติด Error ពេល Frontend មិនបានផ្ញើ price មក)
   if (!req.body.name) {
     return res.status(400).send({ message: "Product name is required!" });
   }
 
   const data = {
     name: req.body.name,
-    description: req.body.description || "",
     category: req.body.category || "",
-    price: req.body.price ? req.body.price : 0, // កំណត់តម្លៃស្វ័យប្រវត្តិនាំយក 0 បើគ្មានការបញ្ជូន
+    price: req.body.price ? req.body.price : 0,
+    full_description: req.body.description || "",
+    specifications: req.body.specifications || null,
+    warranty_info: req.body.warranty_info || "",
     image_url: req.file ? req.file.filename : null 
   };
 
@@ -39,9 +60,8 @@ exports.updateProduct = (req, res) => {
   Product.getById(req.params.id, (err, oldProduct) => {
     if (err || !oldProduct) return res.status(404).send({ message: "Product not found." });
 
-    const newImage = req.file ? req.file.filename : req.body.image_url;
+    const newImage = req.file ? req.file.filename : oldProduct.image_url;
 
-    // ប្រសិនបើមានការ Upload រូបភាពថ្មី ហើយរូបភាពចាស់មានស្រាប់ ត្រូវលុបវាចេញពី Server
     if (req.file && oldProduct.image_url) {
       const oldImagePath = path.join(__dirname, '../uploads/', oldProduct.image_url);
       if (fs.existsSync(oldImagePath)) {
@@ -51,9 +71,11 @@ exports.updateProduct = (req, res) => {
 
     const data = {
       name: req.body.name || oldProduct.name,
-      description: req.body.description || oldProduct.description,
       category: req.body.category || oldProduct.category,
       price: req.body.price !== undefined ? req.body.price : oldProduct.price,
+      full_description: req.body.description !== undefined ? req.body.description : oldProduct.full_description,
+      specifications: req.body.specifications !== undefined ? req.body.specifications : oldProduct.specifications,
+      warranty_info: req.body.warranty_info !== undefined ? req.body.warranty_info : oldProduct.warranty_info,
       image_url: newImage
     };
 

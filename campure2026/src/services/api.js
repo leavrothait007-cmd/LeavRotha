@@ -25,6 +25,7 @@ export const deleteCategory = (id) => API.delete(`/categories/${id}`);
 
 // --- 4. API សម្រាប់ Products ---
 export const getProducts = () => API.get('/products');
+export const getProductById = (id) => API.get(`/products/${id}`); // បន្ថែមថ្មីនៅទីនេះ
 export const createProduct = (data) => API.post('/products', data);
 export const updateProduct = (id, data) => API.put(`/products/${id}`, data);
 export const deleteProduct = (id) => API.delete(`/products/${id}`);

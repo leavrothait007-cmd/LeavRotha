@@ -4,6 +4,15 @@ const API = axios.create({
   baseURL: 'http://localhost:5000/api'
 });
 
+// ភ្ជាប់ Token ទៅគ្រប់ request ដោយស្វ័យប្រវត្តិ
+API.interceptors.request.use((config) => {
+  const token = sessionStorage.getItem('token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
 // --- API សម្រាប់ Navbar ---
 export const getNavItems = () => API.get('/nav');
 export const createNavItem = (data) => API.post('/nav', data);
@@ -27,23 +36,23 @@ export const createCategory = (data) => API.post('/categories', data);
 export const updateCategory = (id, data) => API.put(`/categories/${id}`, data);
 export const deleteCategory = (id) => API.delete(`/categories/${id}`);
 
-// បន្ថែមមុខងារទាំងនេះចូលក្នុងឯកសារ api.js របស់អ្នក
+// --- API សម្រាប់ Products ---
 export const getProducts = () => API.get('/products');
 export const createProduct = (data) => API.post('/products', data);
 export const updateProduct = (id, data) => API.put(`/products/${id}`, data);
 export const deleteProduct = (id) => API.delete(`/products/${id}`);
 
-// --- API សម្រាប់ Master List / Customers (បន្ថែមថ្មី) ---
+// --- API សម្រាប់ Master List / Customers ---
 export const getCustomers = () => API.get('/customers');
 export const createCustomer = (data) => API.post('/customers', data);
 export const updateCustomer = (id, data) => API.put(`/customers/${id}`, data);
 export const deleteCustomer = (id) => API.delete(`/customers/${id}`);
 
-// --- API សម្រាប់គ្រប់គ្រងបុគ្គលិក វត្តមាន និងប្រាក់ខែ (បន្ថែមថ្មី) ---
+// --- API សម្រាប់គ្រប់គ្រងបុគ្គលិក វត្តមាន និងប្រាក់ខែ ---
 export const getStaffs = () => API.get('/staffs-management/staffs');
 export const createStaff = (data) => API.post('/staffs-management/staffs', data);
-export const updateStaff = (id, data) => API.put(`/staffs-management/staffs/${id}`, data);   // <-- បន្ថែមថ្មី (កែប្រែព័ត៌មានបុគ្គលិក)
-export const deleteStaff = (id) => API.delete(`/staffs-management/staffs/${id}`); // <-- បន្ថែមថ្មី (លុបបុគ្គលិក)
+export const updateStaff = (id, data) => API.put(`/staffs-management/staffs/${id}`, data);
+export const deleteStaff = (id) => API.delete(`/staffs-management/staffs/${id}`);
 
 export const createAttendance = (data) => API.post('/staffs-management/attendances', data);
 export const getPayrollReport = (month, year) => API.get(`/staffs-management/payroll/${month}/${year}`);
@@ -51,4 +60,4 @@ export const getPayrollReport = (month, year) => API.get(`/staffs-management/pay
 // --- API សម្រាប់គ្រប់គ្រងច្បាប់សម្រាកបុគ្គលិក (Staff Leaves) ---
 export const getStaffLeaves = (month, year) => API.get(`/staffs-management/leaves/${month}/${year}`);
 export const createStaffLeave = (data) => API.post('/staffs-management/leaves', data);
-export const deleteStaffLeave = (id) => API.delete(`/staffs-management/leaves/${id}`); // <-- បន្ថែមថ្មី (លុបច្បាប់សម្រាក)
+export const deleteStaffLeave = (id) => API.delete(`/staffs-management/leaves/${id}`);

@@ -10,7 +10,7 @@ exports.getStaffLeaves = async (req, res) => {
       JOIN staffs s ON sl.staff_id = s.id
       WHERE MONTH(sl.start_date) = ? AND YEAR(sl.start_date) = ?
     `;
-    const [rows] = await db.query(query, [month, year]);
+    const [rows] =    await db.promise().query(query, [month, year]);
     res.json(rows);
   } catch (err) {
     console.error("Error fetching staff leaves:", err);
@@ -26,7 +26,7 @@ exports.createStaffLeave = async (req, res) => {
       INSERT INTO staff_leaves (staff_id, leave_type, start_date, end_date, total_days, reason, status)
       VALUES (?, ?, ?, ?, ?, ?, ?)
     `;
-    await db.query(query, [staff_id, leave_type, start_date, end_date, total_days, reason, status || 'Approved']);
+       await db.promise().query(query, [staff_id, leave_type, start_date, end_date, total_days, reason, status || 'Approved']);
     res.status(201).json({ message: "Staff leave created successfully" });
   } catch (err) {
     console.error("Error creating staff leave:", err);
@@ -53,7 +53,7 @@ exports.getPayrollReport = async (req, res) => {
       LEFT JOIN staff_leaves sl ON s.id = sl.staff_id AND MONTH(sl.start_date) = ? AND YEAR(sl.start_date) = ?
       GROUP BY s.id
     `;
-    const [rows] = await db.query(query, [month, year]);
+    const [rows] =    await db.promise().query(query, [month, year]);
     res.json(rows);
   } catch (err) {
     console.error("Error fetching payroll report:", err);

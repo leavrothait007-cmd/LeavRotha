@@ -3,7 +3,7 @@ const db = require('../config/db');
 const Nav = {
   // ទាញយកមឺនុយទាំងអស់ (រៀបចំជា Tree Structure សម្រាប់ Main Menu និង Sub Menu)
   getNavTree: async () => {
-    const [rows] = await db.query('SELECT * FROM nav_items ORDER BY `order` ASC');
+    const [rows] =    await db.promise().query('SELECT * FROM nav_items ORDER BY `order` ASC');
     
     const map = {};
     const roots = [];
@@ -29,7 +29,7 @@ const Nav = {
   create: async (data) => {
     const { name, link, order, parent_id } = data;
     const sql = `INSERT INTO nav_items (name, link, \`order\`, parent_id) VALUES (?, ?, ?, ?)`;
-    const [result] = await db.query(sql, [name, link, order || 0, parent_id === '' || parent_id === null ? null : parent_id]);
+    const [result] =    await db.promise().query(sql, [name, link, order || 0, parent_id === '' || parent_id === null ? null : parent_id]);
     return result;
   },
 
@@ -37,14 +37,14 @@ const Nav = {
   update: async (id, data) => {
     const { name, link, order, parent_id } = data;
     const sql = `UPDATE nav_items SET name = ?, link = ?, \`order\` = ?, parent_id = ? WHERE id = ?`;
-    const [result] = await db.query(sql, [name, link, order || 0, parent_id === '' || parent_id === null ? null : parent_id, id]);
+    const [result] =    await db.promise().query(sql, [name, link, order || 0, parent_id === '' || parent_id === null ? null : parent_id, id]);
     return result;
   },
 
   // លុបមឺនុយ
   delete: async (id) => {
     const sql = `DELETE FROM nav_items WHERE id = ?`;
-    const [result] = await db.query(sql, [id]);
+    const [result] =    await db.promise().query(sql, [id]);
     return result;
   }
 };

@@ -35,9 +35,6 @@ const DynamicPageManagement = () => {
 
   const fetchAllContents = async () => {
     try {
-      // สมมุติว่าคุณมี API ดึงข้อมูล Content ทั้งหมด หรือดึงตาม loop เมนู
-      // หรือถ้าใช้แบบเดิม สามารถดึงข้อมูลมารวมกันแสดงผลได้
-      // ตัวอย่างการดึงข้อมูลตามเมนูที่มีอยู่
       const resMenu = await axios.get('http://localhost:5000/api/nav');
       const allData = [];
       for (let menu of resMenu.data) {

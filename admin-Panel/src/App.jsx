@@ -10,29 +10,38 @@ import UploadBanner from './pages/UploadBanner';
 import MasterList from './components/MasterList';
 import StaffManagement from './components/StaffManagement.jsx';
 import AdminCategoryManager from './components/AdminCategoryManager';
-import DynamicPageManagement from './pages/DynamicPageManagement';
+import StockManagement from './components/StockManagement';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('Dashboard');
 
   useEffect(() => {
-    // ឆែកមើលស្ថានភាព Login ពេល Refresh
-    const status = sessionStorage.getItem('isAdminLoggedIn');
-    if (status === 'true') {
+    // ឆែកមើល token និង user ក្នុង sessionStorage ពេល Refresh Page
+    const token = sessionStorage.getItem('token');
+    const savedUser = sessionStorage.getItem('user');
+
+    if (token && savedUser) {
       setIsLoggedIn(true);
+      setUser(JSON.parse(savedUser));
     }
     setIsLoading(false);
   }, []);
 
-  const handleLoginSuccess = () => {
+  // ទទួលទិន្នន័យ userData ដែលផ្ញើមកពី Login.jsx ពេល Login ជោគជ័យ
+  const handleLoginSuccess = (userData) => {
     setIsLoggedIn(true);
+    setUser(userData);
   };
 
   const handleLogout = () => {
-    sessionStorage.removeItem('isAdminLoggedIn');
+    // លុប token និង user ចេញពី sessionStorage ពេល Logout
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('user');
     setIsLoggedIn(false);
+    setUser(null);
     setActiveTab('Dashboard');
   };
 
@@ -51,8 +60,7 @@ function App() {
       
       <main className="flex-1 p-8">
         <div className="flex justify-between items-center mb-8">
-          <Header title={activeTab} />
-          {/* ប៊ូតុង Logout ត្រូវបានដកចេញពីទីនេះ */}
+          <Header title={activeTab} user={user} />
         </div>
 
         <div className="content">
@@ -72,6 +80,7 @@ function App() {
           {activeTab === 'StaffManagement' && <StaffManagement />}
           {activeTab === 'MasterList' && <MasterList />}
           {activeTab === 'Page Content' && <DynamicPageManagement />}
+          {activeTab === 'Stock' && <StockManagement />}
         </div>
       </main>
     </div>

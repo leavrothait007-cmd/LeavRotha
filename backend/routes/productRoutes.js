@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const multer = require('multer');
 const controller = require('../controllers/productController');
+const { verifyToken, authorize } = require('../middleware/authMiddleware');
 
 // កំណត់ Folder និងការដាក់ឈ្មោះរូបភាព
 const storage = multer.diskStorage({
@@ -13,7 +14,7 @@ const storage = multer.diskStorage({
   }
 });
 
-// បន្ថែម File Filter ដើម្បីពិនិត្យប្រភេទឯកសារ (អនុញ្ញាតតែរូបភាព)
+// File Filter ដើម្បីពិនិត្យប្រភេទឯកសារ (អនុញ្ញាតតែរូបភាព)
 const fileFilter = (req, file, cb) => {
   if (file.mimetype.startsWith('image/')) {
     cb(null, true);
@@ -22,22 +23,25 @@ const fileFilter = (req, file, cb) => {
   }
 };
 
-const upload = multer({ 
+const upload = multer({
   storage: storage,
   fileFilter: fileFilter,
   limits: { fileSize: 5 * 1024 * 1024 } // កំណត់ទំហំអតិបរមា 5MB
 });
 
-// ផ្លូវសម្រាប់ទាញយកទិន្នន័យទាំងអស់ (Read)
+// ទាញយកផលិតផលទាំងអស់ (បើកសាធារណៈ)
 router.get('/', controller.getAllProducts);
 
-// ផ្លូវសម្រាប់បង្កើតផលិតផលថ្មី (Create) - បន្ថែម upload.single('image')
-router.post('/', upload.single('image'), controller.createProduct);
+// ទាញយកព័ត៌មានលម្អិតផលិតផលតាម ID សម្រាប់បង្ហាញនៅหน้า Product Detail
+router.get('/:id', controller.getProductById);
 
-// ផ្លូវសម្រាប់កែប្រែផលិតផល (Update) - បន្ថែម upload.single('image')
-router.put('/:id', upload.single('image'), controller.updateProduct);
+// បង្កើតផលិតផលថ្មី (Create): admin + stock ប៉ុណ្ណោះ
+router.post('/', verifyToken, authorize('admin', 'stock'), upload.single('image'), controller.createProduct);
 
-// ផ្លូវសម្រាប់លុបផលិតផល (Delete)
-router.delete('/:id', controller.deleteProduct);
+// កែប្រែផលិតផល (Update): admin + stock ប៉ុណ្ណោះ
+router.put('/:id', verifyToken, authorize('admin', 'stock'), upload.single('image'), controller.updateProduct);
+
+// លុបផលិតផល (Delete): admin + stock ប៉ុណ្ណោះ
+router.delete('/:id', verifyToken, authorize('admin', 'stock'), controller.deleteProduct);
 
 module.exports = router;

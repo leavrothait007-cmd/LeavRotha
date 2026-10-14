@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useParams } from 'react-router-dom';
 import Hero from './components/Hero';
 import Navbar from './components/Navbar';
 import FilterList from './components/FilterList';
@@ -12,7 +12,8 @@ import VideoSection from './components/VideoSection';
 import Footer from './components/Footer';
 import DynamicPage from './components/DynamicPage';
 import ProductsPage from './pages/ProductsPage';
-import DynamicPageViewer from './pages/DynamicPageViewer';
+import ProductDetail from "./components/ProductDetail";
+import FilterDetail from './components/FilterDetail';
 
 // Component សម្រាប់ទំព័រដើម (Home Page របស់អ្នក)
 function HomePage() {
@@ -42,7 +43,7 @@ function HomePage() {
 
           {/* ២. ផ្នែកផលិតផល Filter (នៅកណ្តាល - ជាប់ Sidebar) */}
           <div className="w-full md:w-1/6">
-            <h2 className="text-xl font-bold mb-4 border-b pb-2">ប្រភេទតម្រងទឹក</h2>
+            <h2 className="text-xl font-bold mb-4 border-b pb-2">Types of water filters</h2>
             <FilterList />
           </div>
 
@@ -50,7 +51,7 @@ function HomePage() {
           <div className="w-full md:w-3/4">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-black text-gray-800 uppercase tracking-tight">
-                ផលិតផលបន្ថែម
+                Additional products
               </h2>
               <div className="h-1 w-16 bg-blue-600 rounded-full"></div>
             </div>
@@ -70,7 +71,6 @@ function HomePage() {
 }
 
 // Component ជំនួយដើម្បីទាញយក menuId ពី URL មកបញ្ជូនបន្តទៅ DynamicPage
-import { useParams } from 'react-router-dom';
 function DynamicPageWrapper() {
   let { menuId } = useParams();
   return <DynamicPage menuId={menuId} />;
@@ -87,7 +87,8 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/page/:menuId" element={<DynamicPageWrapper />} />
         <Route path="/products" element={<ProductsPage />} />
-        <Route path="/page/:id" element={<DynamicPageViewer />} />
+        <Route path="/products/:id" element={<ProductDetail />} />
+        <Route path="/filters/:id" element={<FilterDetail />} />
       </Routes>
 
       <Footer />

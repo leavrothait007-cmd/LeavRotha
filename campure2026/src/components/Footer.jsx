@@ -44,21 +44,22 @@ const Footer = () => {
             <ul className="space-y-2 text-gray-400">
               <li>📞 023 210 170</li>
               <li>📱 086 600 379</li>
-              <li>✉️ info@campure.com</li>
+              <li>✉️ info@campure-company.com.kh</li>
             </ul>
           </div>
 
-          {/* ៤. Google Map */}
+{/* ៤. Google Map */}
           <div>
             <h3 className="font-bold text-lg mb-4">ទីតាំងរបស់យើង</h3>
             <div className="rounded-lg overflow-hidden border border-gray-700 hover:border-blue-500 transition">
               <iframe
-                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.835728863641!2d104.95301827499694!3d11.567704288636926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310957005f9a6f6b%3A0x27451b83560909ff!2sCAMPURE%20CO.%2C%20LTD.!5e0!3m2!1sen!2skh!4v1719114389146!5m2!1sen!2skh"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1700.7008511256895!2d104.95441356421568!3d11.52816741025471!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310957005f9a6f6f%3A0x273451b8360909ff!2sCAMPURE%20CO.%2CLTD.!5e1!3m2!1sen!2skh!4v1791511733199!5m2!1sen!2skh"
                 width="100%"
                 height="150"
                 style={{ border: 0 }}
                 allowFullScreen=""
                 loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
                 title="Campure Map"
               ></iframe>
             </div>

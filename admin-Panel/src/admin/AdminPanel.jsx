@@ -13,11 +13,19 @@ const AdminPanel = () => {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   
-  // State សម្រាប់ Navbar (បានបន្ថែម order)
+  // State សម្រាប់ Navbar
   const [formData, setFormData] = useState({ id: null, name: '', parent_id: '', order: 0 });
   
-  // State សម្រាប់ Product
-  const [prodData, setProdData] = useState({ id: null, name: '', description: '', category: '' });
+  // State សម្រាប់ Product (បានបន្ថែម full_description, specifications, warranty_info)
+  const [prodData, setProdData] = useState({ 
+    id: null, 
+    name: '', 
+    description: '', 
+    category: '', 
+    full_description: '', 
+    specifications: '', 
+    warranty_info: '' 
+  });
   const [selectedFile, setSelectedFile] = useState(null);
 
   useEffect(() => {
@@ -81,31 +89,31 @@ const AdminPanel = () => {
   // --- មុខងារសម្រាប់ Product ---
   const handleSaveProduct = async () => {
     if (!prodData.name) return alert("សូមបំពេញឈ្មោះផលិតផល");
-    
+
     const formDataProd = new FormData();
     formDataProd.append('name', prodData.name);
     formDataProd.append('description', prodData.description);
     formDataProd.append('category', prodData.category);
+    formDataProd.append('full_description', prodData.full_description || '');
+    formDataProd.append('specifications', prodData.specifications || '');
+    formDataProd.append('warranty_info', prodData.warranty_info || '');
+    
     if (selectedFile) formDataProd.append('image', selectedFile);
 
     try {
-      const config = {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      };
-
       if (prodData.id) {
-        await axios.put(`http://localhost:5000/api/products/${prodData.id}`, formDataProd, config);
+        await updateProduct(prodData.id, formDataProd);
       } else {
-        await axios.post('http://localhost:5000/api/products', formDataProd, config);
+        await createProduct(formDataProd);
       }
-      
-      setProdData({ id: null, name: '', description: '', category: '' });
+
+      setProdData({ id: null, name: '', description: '', category: '', full_description: '', specifications: '', warranty_info: '' });
       setSelectedFile(null);
       loadData();
       alert("រក្សាទុកផលិតផលជោគជ័យ!");
     } catch (error) {
-      console.error("Error saving product:", error);
-      alert("មានបញ្ហាក្នុងการរក្សាទុកផលិតផល");
+      console.error("Error saving product:", error.response?.status, error.response?.data);
+      alert(error.response?.data?.message || "មានបញ្ហាក្នុងការរក្សាទុកផលិតផល");
     }
   };
 
@@ -277,13 +285,13 @@ const AdminPanel = () => {
         </div>
       </section>
 
-      {/* ផ្នែកគ្រប់គ្រងផលិតផល */}
+      {/* ផ្នែកគ្រប់គ្រងផលិតផល និង Product Detail */}
       <section className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
         <div className="flex justify-between items-center mb-4 pb-2 border-b">
-          <h2 className="text-xl font-bold text-gray-800">គ្រប់គ្រងផលិតផល (Products)</h2>
+          <h2 className="text-xl font-bold text-gray-800">គ្រប់គ្រងផលិតផល និងព័ត៌មានលម្អិត (Products)</h2>
           {prodData.id && (
             <button 
-              onClick={() => { setProdData({ id: null, name: '', description: '', category: '' }); setSelectedFile(null); }} 
+              onClick={() => { setProdData({ id: null, name: '', description: '', category: '', full_description: '', specifications: '', warranty_info: '' }); setSelectedFile(null); }} 
               className="text-sm text-red-500 hover:underline font-medium"
             >
               បោះបង់ការកែប្រែផលិតផល
@@ -314,16 +322,48 @@ const AdminPanel = () => {
               ))}
             </select>
           </div>
-          <div className="md:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">បរិយាយ (Description)</label>
-            <textarea 
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">ការពិពណ៌នាខ្លី (Short Description)</label>
+            <input 
               className="border border-gray-300 p-2.5 w-full rounded-lg focus:ring-2 focus:ring-green-500 outline-none" 
-              rows="3"
-              placeholder="ព័ត៌មានលម្អិតពីផលិតផល..." 
+              placeholder="ពិពណ៌នាខ្លីៗ..." 
               value={prodData.description} 
               onChange={e => setProdData({...prodData, description: e.target.value})} 
             />
           </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">ព័ត៌មានការធានា (Warranty Info)</label>
+            <input 
+              className="border border-gray-300 p-2.5 w-full rounded-lg focus:ring-2 focus:ring-green-500 outline-none" 
+              placeholder="ឧ. ធានាផ្លូវការ ១ឆ្នាំ..." 
+              value={prodData.warranty_info} 
+              onChange={e => setProdData({...prodData, warranty_info: e.target.value})} 
+            />
+          </div>
+
+          <div className="md:col-span-2">
+            <label className="block text-sm font-medium text-gray-700 mb-1">អត្ថបទពិពណ៌នាលម្អិត (Full Description)</label>
+            <textarea 
+              className="border border-gray-300 p-2.5 w-full rounded-lg focus:ring-2 focus:ring-green-500 outline-none" 
+              rows="3"
+              placeholder="រៀបរាប់លម្អិតពីផលិតផល..." 
+              value={prodData.full_description} 
+              onChange={e => setProdData({...prodData, full_description: e.target.value})} 
+            />
+          </div>
+
+          <div className="md:col-span-2">
+            <label className="block text-sm font-medium text-gray-700 mb-1">លក្ខណៈបច្ចេកទេស (Specifications JSON)</label>
+            <textarea 
+              className="border border-gray-300 p-2.5 w-full rounded-lg focus:ring-2 focus:ring-green-500 outline-none font-mono text-sm" 
+              rows="2"
+              placeholder='{"ram": "8GB", "storage": "256GB"}' 
+              value={prodData.specifications} 
+              onChange={e => setProdData({...prodData, specifications: e.target.value})} 
+            />
+          </div>
+
           <div className="md:col-span-2">
             <label className="block text-sm font-medium text-gray-700 mb-1">រូបភាពផលិតផល</label>
             <input 
@@ -332,6 +372,7 @@ const AdminPanel = () => {
               onChange={e => setSelectedFile(e.target.files[0])} 
             />
           </div>
+
           <div className="md:col-span-2">
             <button 
               className={`w-full text-white font-medium p-3 rounded-lg transition-all shadow-sm ${prodData.id ? 'bg-amber-600 hover:bg-amber-700' : 'bg-green-600 hover:bg-green-700'}`} 
@@ -384,12 +425,6 @@ const AdminPanel = () => {
             </tbody>
           </table>
         </div>
-      </section>
-
-      {/* ផ្នែកសម្រាប់ Upload Banner */}
-      <section className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-        <h2 className="text-xl font-bold text-gray-800 mb-4 pb-2 border-b">គ្រប់គ្រង Banner & Slider</h2>
-        <UploadBanner /> 
       </section>
     </div>
   );

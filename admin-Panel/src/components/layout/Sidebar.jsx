@@ -9,7 +9,8 @@ import {
   FaImage, 
   FaDatabase,   
   FaUsersCog,
-  FaFileAlt, // <-- បន្ថែម Icon សម្រាប់គ្រប់គ្រងមាតិកា Page Content
+  FaFileAlt,
+  FaWarehouse, // <-- បន្ថែម Icon សម្រាប់ Stock
   FaSignOutAlt 
 } from 'react-icons/fa'; 
 import logoCampure from "../../assets/logo-campure.png";
@@ -21,7 +22,8 @@ const Sidebar = ({ activeTab, setActiveTab, onLogout }) => {
     { name: 'Banners', icon: <FaImage /> }, 
     { name: 'Categories', icon: <FaListUl /> },
     { name: 'Products', icon: <FaBox /> },
-    { name: 'Page Content', icon: <FaFileAlt /> }, // <-- បន្ថែម Menu ថ្មីសម្រាប់គ្រប់គ្រងមាតិកា Menu នីមួយៗនៅទីនេះ
+    { name: 'Stock', icon: <FaWarehouse /> }, // <-- បន្ថែម Menu Stock
+    { name: 'Page Content', icon: <FaFileAlt /> },
     { name: 'MasterList', icon: <FaDatabase /> },       
     { name: 'StaffManagement', icon: <FaUsersCog /> },  
     { name: 'Users', icon: <FaUser /> },
