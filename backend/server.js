@@ -1,17 +1,21 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
 
 // Import Routes
+const stockRoutes = require('./routes/stockRoutes');
+const filterRoutes = require('./routes/FilterRoutes');
 const careerRoutes = require('./routes/careerRoutes');
 const productRoutes = require('./routes/productRoutes');
 const authRoutes = require('./routes/authRoutes');
+const userRoutes = require('./routes/userRoutes');
 const navRoutes = require('./routes/navRoutes');
 const bannerRoutes = require('./routes/bannerRoutes');
 const categoryRoutes = require('./routes/categoryRoutes');
 const masterListRoutes = require('./routes/masterListRoutes');
-const staffRoutes = require('./routes/staffRoutes'); // 👈 ត្រឡប់ទៅ staffRoutes វិញ
+const staffRoutes = require('./routes/staffRoutes');
 const pageContentRoutes = require('./routes/pageContentRoutes');
 const blogRoutes = require('./routes/blogRoutes');
 const visitorRoutes = require('./routes/visitorRoutes');
@@ -33,11 +37,14 @@ app.use('/uploads', express.static(uploadDir));
 app.use('/api/careers', careerRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
 app.use('/api/nav', navRoutes);
 app.use('/api/banners', bannerRoutes);
+app.use('/api/filters', filterRoutes);
+app.use('/api/stock', stockRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/customers', masterListRoutes);
-app.use('/api/staffs-management', staffRoutes); // 👈 ប្រើ staffRoutes
+app.use('/api/staffs-management', staffRoutes);
 app.use('/api/page-contents', pageContentRoutes);
 app.use('/api/blogs', blogRoutes);
 app.use('/api/visitors', visitorRoutes);
@@ -50,7 +57,7 @@ app.get('/', (req, res) => {
 // --- Error Handling Middleware ---
 app.use((err, req, res, next) => {
   console.error(err.stack);
-  res.status(500).json({ message: "មានបញ្ហានៅលើ Server!", error: err.message });
+  res.status(500).json({ message: 'មានបញ្ហានៅលើ Server!', error: err.message });
 });
 
 // --- Start Server ---

@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useParams, Link } from 'react-router-dom';
 
-const DynamicPage = ({ menuId: propMenuId }) => {
+// បន្ថែម currentLang ចូលជា Prop (ឧទាហរណ៍: currentLang = 'km' ឬ 'en')
+const DynamicPage = ({ menuId: propMenuId, currentLang = 'km' }) => {
   const { menuId: paramMenuId } = useParams();
   const menuId = propMenuId || paramMenuId;
 
@@ -61,6 +62,11 @@ const DynamicPage = ({ menuId: propMenuId }) => {
   const chairmanName = pageData.authorName || "Youngduk Kwon";
   const chairmanTitle = pageData.authorPosition || "Chairman / ប្រធានក្រុមប្រឹក្សាភិបាល";
 
+  // --- កន្លែងកំណត់ទិន្នន័យតាមភាសា (KH ឬ EN) ---
+  const displayTitle = currentLang === 'en' ? (pageData.title_en || pageData.title) : pageData.title;
+  const displaySubtitle = currentLang === 'en' ? (pageData.subtitle_en || pageData.subtitle) : pageData.subtitle;
+  const displayDescription = currentLang === 'en' ? (pageData.description_en || pageData.description) : pageData.description;
+
   return (
     <div className="bg-gradient-to-br from-slate-50 via-white to-indigo-50/30 min-h-screen py-12 px-4 sm:px-6">
       <div className="w-full max-w-[1500px] mx-auto bg-white rounded-3xl shadow-xl shadow-slate-100 border border-slate-100 overflow-hidden">
@@ -74,15 +80,15 @@ const DynamicPage = ({ menuId: propMenuId }) => {
             <p className="text-sm text-slate-300 font-medium">{chairmanTitle}</p>
           </div>
 
-          {/* ចំណងជើងធំ (Title) នៅខាងលើ និង Subtitle នៅពីក្រោមដោយមានគម្លាតស្អាត */}
+          {/* ចំណងជើងធំ (Title) ផ្លាស់ប្តូរតាមភាសា */}
           <div className="flex flex-col space-y-5">
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-              {pageData.title}
+              {displayTitle}
             </h1>
 
-            {pageData.subtitle && (
+            {displaySubtitle && (
               <div className="inline-block bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-sm sm:text-base font-normal px-4 py-2 rounded-xl backdrop-blur-md w-fit tracking-wide shadow-sm">
-                {pageData.subtitle}
+                {displaySubtitle}
               </div>
             )}
           </div>
@@ -91,14 +97,14 @@ const DynamicPage = ({ menuId: propMenuId }) => {
         {/* --- ផ្នែកទី ២៖ Content Layout (Description & Image) --- */}
         <div className="p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-10 gap-16 items-start">
           
-          {/* ខាងឆ្វេង៖ អត្ថបទពិស្តារ (Description) */}
+          {/* ខាងឆ្វេង៖ អត្ថបទពិស្តារ (Description) ផ្លាស់ប្តូរតាមភាសា */}
           <div className="lg:col-span-6">
             <div className="prose max-w-none text-slate-700 leading-[1.85] text-lg whitespace-pre-line text-left font-normal">
-              {pageData.description}
+              {displayDescription}
             </div>
           </div>
 
-          {/* ខាងស្តាំ៖ ប្រអប់រូបភាព (កែសម្រួលថ្មីឱ្យស្អាតទាក់ទាញ) */}
+          {/* ខាងស្តាំ៖ ប្រអប់រូបភាព */}
           <div className="lg:col-span-4">
             <div className="sticky top-8">
               <div className="group relative rounded-3xl overflow-hidden shadow-lg shadow-indigo-100/50 border border-slate-100 bg-slate-900">
@@ -106,7 +112,7 @@ const DynamicPage = ({ menuId: propMenuId }) => {
                   <div className="aspect-[4/3] overflow-hidden">
                     <img 
                       src={imageUrl} 
-                      alt={pageData.title} 
+                      alt={displayTitle} 
                       className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
                       onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"; }}
                     />

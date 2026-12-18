@@ -11,9 +11,9 @@ exports.getContentByMenu = (req, res) => {
   });
 };
 
-// រក្សាទុក ឬ កែប្រែទិន្នន័យ
+// រក្សាទុក ឬ កែប្រែទិន្នន័យ (គាំទ្រទាំង KH និង EN)
 exports.saveContent = (req, res) => {
-  const { menu_id, title, subtitle, description } = req.body;
+  const { menu_id, title, title_en, subtitle, subtitle_en, description, description_en } = req.body;
   
   // ទាញយករូបភាពថ្មី ឬ រក្សារូបភាពចាស់
   const image = req.file ? req.file.filename : req.body.image;
@@ -21,8 +21,11 @@ exports.saveContent = (req, res) => {
   const data = {
     menu_id,
     title,
+    title_en: title_en || null,
     subtitle,
+    subtitle_en: subtitle_en || null,
     description,
+    description_en: description_en || null,
     image: image || null
   };
 

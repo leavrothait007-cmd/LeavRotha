@@ -42,6 +42,13 @@ export const createProduct = (data) => API.post('/products', data);
 export const updateProduct = (id, data) => API.put(`/products/${id}`, data);
 export const deleteProduct = (id) => API.delete(`/products/${id}`);
 
+// --- API សម្រាប់ Filters (តំរងចម្រោះទឹក) ---
+export const getFilters = () => API.get('/filters');
+export const getFilterById = (id) => API.get(`/filters/${id}`);
+export const createFilter = (data) => API.post('/filters', data);
+export const updateFilter = (id, data) => API.put(`/filters/${id}`, data);
+export const deleteFilter = (id) => API.delete(`/filters/${id}`);
+
 // --- API សម្រាប់ Master List / Customers ---
 export const getCustomers = () => API.get('/customers');
 export const createCustomer = (data) => API.post('/customers', data);
@@ -61,3 +68,19 @@ export const getPayrollReport = (month, year) => API.get(`/staffs-management/pay
 export const getStaffLeaves = (month, year) => API.get(`/staffs-management/leaves/${month}/${year}`);
 export const createStaffLeave = (data) => API.post('/staffs-management/leaves', data);
 export const deleteStaffLeave = (id) => API.delete(`/staffs-management/leaves/${id}`);
+
+
+// ===== បន្ថែមចុងឯកសារ API របស់អ្នក (ក្រោម Staff Leaves) =====
+
+// --- API សម្រាប់ Stock (ម៉ាស៊ីន និងតម្រង) ---
+export const getStockProducts = () => API.get('/stock/products');
+// data ជា FormData (មានរូបភាព) — axios កំណត់ Content-Type ឲ្យដោយស្វ័យប្រវត្តិ
+export const createStockProduct = (data) => API.post('/stock/products', data);
+export const updateStockProduct = (id, data) => API.put(`/stock/products/${id}`, data);
+export const deleteStockProduct = (id) => API.delete(`/stock/products/${id}`);
+
+export const getStockMovements = (productId) =>
+  API.get('/stock/movements', { params: productId ? { product_id: productId } : {} });
+export const createStockMovement = (data) => API.post('/stock/movements', data);
+export const updateStockMovement = (id, data) => API.put(`/stock/movements/${id}`, data);
+export const deleteStockMovement = (id) => API.delete(`/stock/movements/${id}`);
